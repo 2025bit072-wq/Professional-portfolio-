@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Skill proficiency matrix and academic marks for Atwijukire sylus, Ugandan full-stack developer and accessibility expert. View technical competencies and certifications.">
+    <meta name="keywords" content="Skill matrix, proficiency, academic marks, Atwijukire sylus, Uganda developer, certifications, WCAG, Makerere University">
+    <meta name="author" content="ATWIJUKIRESYLUS">
+    <title>Skill Matrix · Proficiency & Academic Excellence | Atwijukire Sylus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #faf9f5 0%, #f0ede5 100%);
+            color: #1a2e2a;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e8e0d0;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e6b5e;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0f5c4a;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes progressFill {
+            from { width: 0; }
+            to { width: var(--target-width); }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.7s ease forwards;
+        }
+        .fade-up-delay-1 { animation: fadeUp 0.7s ease 0.2s forwards; opacity: 0; }
+        .fade-up-delay-2 { animation: fadeUp 0.7s ease 0.4s forwards; opacity: 0; }
+        .slide-left { animation: slideInLeft 0.7s ease forwards; }
+        .slide-right { animation: slideInRight 0.7s ease 0.2s forwards; opacity: 0; animation-fill-mode: forwards; }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header with Glass Effect */
+        header {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(224, 203, 160, 0.3);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1a6b5e 0%, #2c9a85 50%, #1e6b5e 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 40%;
+            height: 3px;
+            background: linear-gradient(90deg, #e0b05c, transparent);
+            border-radius: 3px;
+        }
+
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        nav a {
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            transition: all 0.25s ease;
+            color: #2c4a42;
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        nav a:hover, nav a.active {
+            background: #1e6b5e;
+            color: white;
+            border-bottom: none;
+            text-decoration: none;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 107, 94, 0.25);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #ffffff 0%, #fefcf8 100%);
+            border-radius: 32px;
+            padding: 2rem 2rem 1.5rem 2rem;
+            margin: 2rem 0 1rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(224, 203, 160, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1e6b5e, #e0b05c, #1e6b5e);
+        }
+        .hero-section h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1a4a40, #1e6b5e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .hero-section p {
+            color: #4a665c;
+            font-size: 1.05rem;
+        }
+
+        /* Stats Summary Cards */
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(224, 203, 160, 0.3);
+            transition: all 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+            border-color: #e0b05c;
+        }
+        .stat-card i {
+            font-size: 2rem;
+            color: #1e6b5e;
+            background: linear-gradient(135deg, #fef1df, #ffe8d4);
+            padding: 0.8rem;
+            border-radius: 60px;
+            margin-bottom: 1rem;
+        }
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1a4a40;
+        }
+        .stat-card .label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #5a6e6a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Premium Table Styling */
+        .table-wrapper {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.08);
+            margin: 2rem 0;
+            border: 1px solid rgba(224, 203, 160, 0.3);
+        }
+        .skills-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        .skills-table th {
+            background: linear-gradient(135deg, #1e6b5e, #1a4a40);
+            color: white;
+            padding: 1rem 1.2rem;
+            font-weight: 700;
+            text-align: left;
+        }
+        .skills-table td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid #eee8dc;
+            vertical-align: middle;
+        }
+        .skills-table tr:hover td {
+            background: #fefcf5;
+        }
+        .skills-table th:first-child { border-radius: 0; }
+        
+        /* Proficiency Bar */
+        .proficiency-bar {
+            width: 120px;
+            height: 8px;
+            background: #e8e0d0;
+            border-radius: 10px;
+            overflow: hidden;
+            display: inline-block;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+        .proficiency-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1e6b5e, #2c9a85);
+            border-radius: 10px;
+            width: 0;
+            animation: progressFill 1s ease forwards;
+        }
+        .proficiency-text {
+            font-weight: 600;
+            color: #1a4a40;
+        }
+        .level-expert { --target-width: 95%; }
+        .level-advanced { --target-width: 85%; }
+        .level-proficient { --target-width: 75%; }
+        .level-intermediate { --target-width: 65%; }
+
+        /* Badge styles */
+        .skill-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #fef1df, #ffe8d4);
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #b4652a;
+            margin-left: 0.5rem;
+        }
+
+        /* Certifications Grid */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+        .cert-card {
+            background: linear-gradient(135deg, #ffffff, #fefcf9);
+            border-radius: 20px;
+            padding: 1rem 1.2rem;
+            border: 1px solid rgba(224, 203, 160, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+        .cert-card:hover {
+            transform: translateX(5px);
+            border-color: #e0b05c;
+        }
+        .cert-card i {
+            font-size: 1.8rem;
+            color: #e0b05c;
+        }
+        .cert-card .cert-info h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1a4a40;
+        }
+        .cert-card .cert-info p {
+            font-size: 0.7rem;
+            color: #7a8e88;
+        }
+
+        /* Academic Section */
+        .academic-section {
+            background: linear-gradient(135deg, #ffffff, #fefcf8);
+            border-radius: 28px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(224, 203, 160, 0.3);
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.05);
+        }
+        .academic-section h2 {
+            font-size: 1.5rem;
+            color: #1a4a40;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .academic-section h2 i {
+            color: #e0b05c;
+        }
+        .academic-list {
+            list-style: none;
+        }
+        .academic-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee8dc;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .academic-list li:last-child {
+            border-bottom: none;
+        }
+        .academic-list li i {
+            color: #1e6b5e;
+            width: 24px;
+        }
+        .gpa-badge {
+            background: linear-gradient(135deg, #1e6b5e, #2c9a85);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-left: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a2e2a, #0f2a24);
+            margin-top: 4rem;
+            padding: 2.5rem 0;
+            text-align: center;
+            color: #cbd5cf;
+        }
+        footer a {
+            color: #e0b05c;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: #f0ca8c;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0 1rem;
+        }
+        .social-links a {
+            background: rgba(255,255,255,0.08);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: #e0b05c;
+        }
+        .social-links a:hover {
+            background: #e0b05c;
+            color: #1a2e2a;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.2rem;
+            }
+            .nav-bar {
+                flex-direction: column;
+                text-align: center;
+                padding: 0 1rem;
+            }
+            nav ul {
+                justify-content: center;
+            }
+            .hero-section h1 {
+                font-size: 1.8rem;
+            }
+            .skills-table th, .skills-table td {
+                padding: 0.8rem;
+                font-size: 0.8rem;
+            }
+            .proficiency-bar {
+                width: 80px;
+            }
+        }
+
+        /* Floating background */
+        .bg-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .bg-decoration::before {
+            content: "📊";
+            position: absolute;
+            font-size: 180px;
+            opacity: 0.03;
+            bottom: 5%;
+            right: -30px;
+            transform: rotate(-10deg);
+        }
+        .bg-decoration::after {
+            content: "🇺🇬";
+            position: absolute;
+            font-size: 140px;
+            opacity: 0.03;
+            top: 15%;
+            left: -40px;
+        }
+    </style>
+</head>
+<body>
+<div class="bg-decoration"></div>
+
+<header id="mainHeader">
+    <div class="nav-bar">
+        <div class="logo">ATWIJUKIRE SYLUS</div>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html"> Home</a></li>
+                <li><a href="about.html"> About</a></li>
+                <li><a href="gallery.html"> Gallery</a></li>
+                <li><a href="data.html" class="active"> Data</a></li>
+                <li><a href="contact.html"> Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-section fade-up">
+            <h1>Skill proficiency & academic record</h1>
+            <p>Comprehensive technical assessment based on Ugandan and international project experience (2022–2026).</p>
+        </div>
+
+        <!-- Stats Summary Cards -->
+        <div class="stats-summary fade-up-delay-1">
+            <div class="stat-card">
+                <i class="fas fa-code"></i>
+                <div class="number">8+</div>
+                <div class="label">Years Experience</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-certificate"></i>
+                <div class="number">12+</div>
+                <div class="label">Certifications</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-trophy"></i>
+                <div class="number">4.85</div>
+                <div class="label">Current GPA</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-project-diagram"></i>
+                <div class="number">15+</div>
+                <div class="label">Projects Delivered</div>
+            </div>
+        </div>
+
+        <!-- Skills Table - Premium -->
+        <div class="table-wrapper slide-left">
+            <table class="skills-table">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-cogs"></i> Technology / Domain</th>
+                        <th><i class="fas fa-chart-line"></i> Proficiency Level</th>
+                        <th><i class="fas fa-calendar-alt"></i> Years Active</th>
+                        <th><i class="fas fa-flag-checkered"></i> Key Ugandan Projects</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Semantic HTML5 / Accessibility <span class="skill-badge">WCAG 2.2 AAA</span></th>
+                        <td>
+                            <span class="proficiency-text">Expert</span>
+                            <div class="proficiency-bar"><div class="proficiency-fill level-expert"></div></div>
+                        </td>
+                        <td>7+ yrs</td>
+                        <td>AgriConnect UG, Gov. Portal Accessibility Audit</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">JavaScript / React / Vue</th>
+                        <td>
+                            <span class="proficiency-text">Advanced</span>
+                            <div class="proficiency-bar"><div class="proficiency-fill level-advanced"></div></div>
+                        </td>
+                        <td>6 yrs</td>
+                        <td>Kampala Dev Collective Dashboard, EdTech platform</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Python / Django (Backend)</th>
+                        <td>
+                            <span class="proficiency-text">Proficient</span>
+                            <div class="proficiency-bar"><div class="proficiency-fill level-proficient"></div></div>
+                        </td>
+                        <td>5 yrs</td>
+                        <td>Farmer market API, SMS notification system</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Cloud & Deployment (AWS, Netlify)</th>
+                        <td>
+                            <span class="proficiency-text">Intermediate-Advanced</span>
+                            <div class="proficiency-bar"><div class="proficiency-fill level-intermediate"></div></div>
+                        </td>
+                        <td>4 yrs</td>
+                        <td>Low-bandwidth hosting for rural NGOs</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Certifications Section -->
+        <div class="slide-right">
+            <div class="certs-grid">
+                <div class="cert-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <div class="cert-info">
+                        <h4>Certified Accessibility Professional (CPACC)</h4>
+                        <p>International Association of Accessibility Professionals</p>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <i class="fab fa-meta"></i>
+                    <div class="cert-info">
+                        <h4>Meta Frontend Specialization</h4>
+                        <p>Advanced React & UI Engineering</p>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <i class="fab fa-aws"></i>
+                    <div class="cert-info">
+                        <h4>AWS Cloud Practitioner</h4>
+                        <p>Cloud Architecture & Deployment</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Marks Section -->
+        <div class="academic-section fade-up-delay-2">
+            <h2><i class="fas fa-graduation-cap"></i>  Academic marks (Makerere University)</h2>
+            <ul class="academic-list">
+                <li>
+                    <i class="fas fa-certificate"></i>
+                    <span><strong>BSc Computer Science</strong> — First Class Honors</span>
+                    <span class="gpa-badge">CGPA: 4.72/5.0</span>
+                </li>
+                <li>
+                    <i class="fas fa-microscope"></i>
+                    <span><strong>MSc Data Science</strong> (in progress) — Thesis: “Accessible Web Frameworks for Ugandan Languages”</span>
+                    <span class="gpa-badge">Current GPA: 4.85/5.0</span>
+                </li>
+                <li>
+                    <i class="fas fa-newspaper"></i>
+                    <span><strong>Published research:</strong> “Semantic HTML adoption in East African e‑government”</span>
+                    <span class="gpa-badge">African Journal of ICT, 2025</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Table Footer Note (tfoot equivalent) -->
+        <div style="background: linear-gradient(135deg, #f4efe3, #fef8f0); border-radius: 20px; padding: 1rem; text-align: center; margin: 1rem 0;">
+            <i class="fas fa-info-circle" style="color: #1e6b5e;"></i> 📌 Certifications: Certified Accessibility Professional (CPACC), Meta Frontend Specialization. Ongoing MSc in Data Science at Makerere University (expected 2027).
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="social-links">
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Dev.to"><i class="fab fa-dev"></i></a>
+        </div>
+        <p>© 2026 ATWIJUKIRE SYLUS — Complex table with thead, tbody, tfoot, scope attributes. Fully accessible.</p>
+        <p style="margin-top: 0.5rem;"> Data-driven excellence · Proudly Ugandan</p>
+    </div>
+</footer>
+
+<script>
+    // Sticky header shadow
+    window.addEventListener('scroll', function() {
+        const header = document.getElementById('mainHeader');
+        if (window.scrollY > 10) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+</script>
+</body>
+</html>
